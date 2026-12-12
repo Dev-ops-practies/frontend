@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { isAuthenticated, getUser, clearAuth } from '@/lib/auth';
 import { Task, TasksResponse } from '@/types';
@@ -25,21 +25,7 @@ export default function DashboardPage() {
 
   const user = getUser();
 
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isClient) return;
-    
-    if (!isAuthenticated()) {
-      router.push('/login');
-      return;
-    }
-    fetchTasks();
-  }, [router, filter, sortBy, sortOrder, isClient]);
-
-  const fetchTasks = async () => {
+  const fetchTasks = useCallback(async () => {
     try {
       setLoading(true);
       setError('');
@@ -63,7 +49,21 @@ export default function DashboardPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [filter, sortBy, sortOrder]);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isClient) return;
+    
+    if (!isAuthenticated()) {
+      router.push('/login');
+      return;
+    }
+    fetchTasks();
+  }, [router, isClient, fetchTasks]);
 
   const handleLogout = () => {
     clearAuth();
