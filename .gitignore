@@ -62,3 +62,6 @@ tmp/
 # SonarQube
 .scannerwork/
 .sonar/
+
+# Quality reports
+reports/
