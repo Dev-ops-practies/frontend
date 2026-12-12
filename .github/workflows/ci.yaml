@@ -7,6 +7,11 @@ on:
       - develop
       - main
 
+  push:
+    branches:
+      - develop
+      - main
+
 permissions:
   contents: read
 
@@ -17,7 +22,7 @@ jobs:
 
     steps:
       - name: Checkout source code
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -43,3 +48,45 @@ jobs:
     name: Security Pipeline
     needs: ci
     uses: ./.github/workflows/security.yaml
+
+  sonarqube:
+    name: SonarQube Pipeline
+    needs: security
+
+    if: |
+      github.event_name == 'push' &&
+      github.ref_name == 'main'
+
+    uses: ./.github/workflows/sonarqube.yaml
+
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+  docker:
+    name: Docker Registry Pipeline
+    needs:
+      - security
+      - sonarqube
+
+    if: |
+      always() &&
+      !cancelled() &&
+      github.event_name == 'push' &&
+      needs.security.result == 'success' &&
+      (
+        (
+          github.ref_name == 'develop' &&
+          needs.sonarqube.result == 'skipped'
+        ) ||
+        (
+          github.ref_name == 'main' &&
+          needs.sonarqube.result == 'success'
+        )
+      )
+
+    permissions:
+      contents: read
+      packages: write
+
+    uses: ./.github/workflows/docker-registry.yaml
