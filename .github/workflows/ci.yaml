@@ -49,44 +49,16 @@ jobs:
     needs: ci
     uses: ./.github/workflows/security.yaml
 
-  sonarqube:
-    name: SonarQube Pipeline
-    needs: security
-
-    if: |
-      github.event_name == 'push' &&
-      github.ref_name == 'main'
-
-    uses: ./.github/workflows/sonarqube.yaml
-
-    secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+  code-quality:
+    name: Code Quality Pipeline
+    needs: ci
+    uses: ./.github/workflows/code-quality.yaml
 
   docker:
     name: Docker Registry Pipeline
-    needs:
-      - security
-      - sonarqube
-
-    if: |
-      always() &&
-      !cancelled() &&
-      github.event_name == 'push' &&
-      needs.security.result == 'success' &&
-      (
-        (
-          github.ref_name == 'develop' &&
-          needs.sonarqube.result == 'skipped'
-        ) ||
-        (
-          github.ref_name == 'main' &&
-          needs.sonarqube.result == 'success'
-        )
-      )
-
+    needs: [security, code-quality]
+    if: github.event_name == 'push'
     permissions:
       contents: read
       packages: write
-
     uses: ./.github/workflows/docker-registry.yaml

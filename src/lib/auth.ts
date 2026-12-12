@@ -6,7 +6,7 @@ export const setAuth = (token: string, user: User) => {
   Cookies.set('user', JSON.stringify(user), { expires: 7, secure: process.env.NODE_ENV === 'production' });
 };
 
-export const getToken = (): string | undefined => {
+const getToken = (): string | undefined => {
   return Cookies.get('token');
 };
 

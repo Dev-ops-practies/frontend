@@ -17,14 +17,6 @@ export const taskSchema = z.object({
   dueDate: z.string().optional(),
 });
 
-export const updateTaskSchema = z.object({
-  title: z.string().min(1, 'Title is required').max(200, 'Title must be less than 200 characters').optional(),
-  description: z.string().max(1000, 'Description must be less than 1000 characters').optional(),
-  status: z.enum(['PENDING', 'COMPLETED']).optional(),
-  dueDate: z.string().optional(),
-});
-
 export type RegisterData = z.infer<typeof registerSchema>;
 export type LoginData = z.infer<typeof loginSchema>;
 export type TaskData = z.infer<typeof taskSchema>;
-export type UpdateTaskData = z.infer<typeof updateTaskSchema>;

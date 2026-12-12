@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import api from '@/lib/api';
+import AuthField from '@/components/AuthField';
 import { setAuth } from '@/lib/auth';
 import { registerSchema, RegisterData } from '@/lib/validations';
 import { AuthResponse, ApiError } from '@/types';
@@ -66,53 +67,32 @@ export default function RegisterPage() {
               </div>
             )}
 
-            <div className="form-group">
-              <label htmlFor="name" className="form-label">
-                Full name
-              </label>
-              <input
-                {...register('name')}
-                type="text"
-                autoComplete="name"
-                className="input"
-                placeholder="Enter your full name"
-              />
-              {errors.name && (
-                <p className="form-error">{errors.name.message}</p>
-              )}
-            </div>
+            <AuthField
+              label="Full name"
+              type="text"
+              autoComplete="name"
+              placeholder="Enter your full name"
+              registration={register('name')}
+              error={errors.name?.message}
+            />
 
-            <div className="form-group">
-              <label htmlFor="email" className="form-label">
-                Email address
-              </label>
-              <input
-                {...register('email')}
-                type="email"
-                autoComplete="email"
-                className="input"
-                placeholder="Enter your email"
-              />
-              {errors.email && (
-                <p className="form-error">{errors.email.message}</p>
-              )}
-            </div>
+            <AuthField
+              label="Email address"
+              type="email"
+              autoComplete="email"
+              placeholder="Enter your email"
+              registration={register('email')}
+              error={errors.email?.message}
+            />
 
-            <div className="form-group">
-              <label htmlFor="password" className="form-label">
-                Password
-              </label>
-              <input
-                {...register('password')}
-                type="password"
-                autoComplete="new-password"
-                className="input"
-                placeholder="Create a password"
-              />
-              {errors.password && (
-                <p className="form-error">{errors.password.message}</p>
-              )}
-            </div>
+            <AuthField
+              label="Password"
+              type="password"
+              autoComplete="new-password"
+              placeholder="Create a password"
+              registration={register('password')}
+              error={errors.password?.message}
+            />
 
             <div>
               <button
