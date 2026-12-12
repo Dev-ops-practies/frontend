@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import api from '@/lib/api';
+import AuthField from '@/components/AuthField';
 import { setAuth } from '@/lib/auth';
 import { loginSchema, LoginData } from '@/lib/validations';
 import { AuthResponse, ApiError } from '@/types';
@@ -66,37 +67,23 @@ export default function LoginPage() {
               </div>
             )}
 
-            <div className="form-group">
-              <label htmlFor="email" className="form-label">
-                Email address
-              </label>
-              <input
-                {...register('email')}
-                type="email"
-                autoComplete="email"
-                className="input"
-                placeholder="Enter your email"
-              />
-              {errors.email && (
-                <p className="form-error">{errors.email.message}</p>
-              )}
-            </div>
+            <AuthField
+              label="Email address"
+              type="email"
+              autoComplete="email"
+              placeholder="Enter your email"
+              registration={register('email')}
+              error={errors.email?.message}
+            />
 
-            <div className="form-group">
-              <label htmlFor="password" className="form-label">
-                Password
-              </label>
-              <input
-                {...register('password')}
-                type="password"
-                autoComplete="current-password"
-                className="input"
-                placeholder="Enter your password"
-              />
-              {errors.password && (
-                <p className="form-error">{errors.password.message}</p>
-              )}
-            </div>
+            <AuthField
+              label="Password"
+              type="password"
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              registration={register('password')}
+              error={errors.password?.message}
+            />
 
             <div>
               <button

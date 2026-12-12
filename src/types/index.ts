@@ -32,19 +32,6 @@ export interface TasksResponse {
   };
 }
 
-export interface CreateTaskData {
-  title: string;
-  description?: string;
-  dueDate?: string;
-}
-
-export interface UpdateTaskData {
-  title?: string;
-  description?: string;
-  status?: 'PENDING' | 'COMPLETED';
-  dueDate?: string;
-}
-
 export interface ApiError {
   error: string;
   details?: Array<{
