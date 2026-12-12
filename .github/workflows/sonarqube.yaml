@@ -2,10 +2,13 @@
 name: Frontend SonarQube Analysis
 
 on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+  workflow_call:
+    secrets:
+      SONAR_TOKEN:
+        required: true
+
+      SONAR_HOST_URL:
+        required: true
 
 permissions:
   contents: read
@@ -17,8 +20,6 @@ concurrency:
 jobs:
   sonarqube:
     name: Frontend Code Quality and Security
-
-    if: github.ref == 'refs/heads/main'
 
     runs-on: [self-hosted, Windows, X64, sonar-frontend]
 
